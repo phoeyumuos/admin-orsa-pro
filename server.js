@@ -1,15 +1,3 @@
-// const express = require('express');
-// const multer = require('multer');
-// const { GoogleGenerativeAI } = require("@google/generative-ai");
-// const { PDFDocument, StandardFonts, rgb } = require('pdf-lib');
-// const fs = require('fs');
-// const path = require('path');
-
-// const app = express();
-// const PORT = 3000;
-// const API_KEY = "AIzaSyCeLYQFcf0kB-nWzirPlP3laJvvzE4ezzM"; // MASUKKAN API KEY
-// const genAI = new GoogleGenerativeAI(API_KEY);
-// const upload = multer({ dest: 'uploads/' });
 
 // app.use(express.static('public'));
 
@@ -717,4 +705,5 @@ app.post('/cetak', async (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`\n🚀 SAAS ADMINISTRASI V1.0 SIAP! BUKA: http://localhost:${PORT}`);
+
 });
