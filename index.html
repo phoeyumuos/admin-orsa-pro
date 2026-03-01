@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Admin Pro - Limited Edition</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #eef2f5; display: flex; justify-content: center; padding: 20px; }
+        
+        /* Lebar card saya tambah sedikit jadi 600px agar form bersebelahan tidak terlalu sempit */
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 600px; border-top: 5px solid #d9534f; }
+        h2 { text-align: center; color: #d9534f; margin-bottom: 5px; margin-top: 0; }
+        .badge { background: #ffeeba; color: #856404; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; text-align: center; margin-bottom: 25px; display: block; font-weight: bold; }
+        
+        /* Layout Grid */
+        .row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .col { flex: 1; }
+        .form-group { margin-bottom: 15px; } /* Ini yang sebelumnya lupa ditambahkan */
+
+        /* Tipografi & Warna */
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; color: #333; }
+        .section-title { font-size: 1.1rem; font-weight: bold; color: #d9534f; margin-top: 25px; margin-bottom: 15px; border-bottom: 2px solid #f0f0f0; padding-bottom: 5px; }
+        .hint { font-size: 0.8rem; color: #666; font-style: italic; margin-bottom: 5px; } /* Ini juga baru ditambahkan */
+
+        /* Form Elements */
+        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-family: inherit; }
+        input:focus, textarea:focus { border-color: #d9534f; outline: none; box-shadow: 0 0 5px rgba(217, 83, 79, 0.3); }
+        input[type="file"] { padding: 7px; background: #f9f9f9; }
+        
+        /* Tombol */
+        button { width: 100%; margin-top: 10px; padding: 15px; background: #d9534f; color: white; border: none; border-radius: 5px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #c9302c; box-shadow: 0 4px 10px rgba(201, 48, 44, 0.3); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🔥 SK Generator Ultimate</h2>
+        <span class="badge">⚠️ PERINGATAN: Kuota Gratis Terbatas!</span>
+
+        <form action="/cetak" method="POST">
+            <label style="color: #d9534f;">1. Autentikasi Sistem</label>
+            <div class="form-group">
+                <input type="password" name="token" placeholder="Masukkan Token Akses (Cth: ORSA-VIP-2026)" required style="border: 2px solid #d9534f;">
+            </div>
+            
+            <hr style="margin: 15px 0; border: 0; border-top: 1px dashed #ccc;">
+
+            <label>2. Atribut Surat</label>
+            <div class="row">
+                <div class="col">
+                    <label>Nomor Surat</label>
+                    <input type="text" name="nomor_surat" placeholder="Cth: 001/SK/ORSA/II/2026" required>
+                </div>
+                <div class="col">
+                    <label>TENTANG (Judul SK)</label>
+                    <input type="text" name="tentang" placeholder="Cth: PELANTIKAN PENGURUS" required style="text-transform: uppercase;">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label>Kota Penetapan</label>
+                    <input type="text" name="kota" placeholder="Cth: Sengkang" required>
+                </div>
+                <div class="col">
+                    <label>Tanggal Surat</label>
+                    <input type="date" name="tanggal" required>
+                </div>
+            </div>
+
+            <hr style="margin: 15px 0; border: 0; border-top: 1px dashed #ccc;">
+
+            <label>3. Detail Keputusan</label>
+            <div class="form-group">
+                <label>Jenis SK</label>
+                <select name="jenis_sk" required>
+                    <option value="Pengangkatan Individu">Pengangkatan Individu (1 Orang)</option>
+                    <option value="Kepanitiaan atau Kelompok">Kepanitiaan / Kelompok / Organisasi</option>
+                    <option value="Aturan Umum / Kebijakan">Aturan Umum / Kebijakan Bersama</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Sasaran Keputusan</label>
+                <div class="hint">*Siapa/Apa yang diputuskan? Cth: Ahmad Fulan / Panitia Liga Ramadhan / Aturan Jam Malam</div>
+                <input type="text" name="sasaran" placeholder="Ketik sasaran keputusan..." required>
+            </div>
+
+            <div class="form-group">
+                <label>Instruksi / Poin-Poin Keputusan</label>
+                <textarea name="pesan" rows="4" placeholder="Detailkan instruksinya di sini (AI akan merapikannya menjadi KESATU, KEDUA, dst)..." required></textarea>
+            </div>
+
+            <hr style="margin: 15px 0; border: 0; border-top: 1px dashed #ccc;">
+
+            <label>4. Penutup & Arsip</label>
+            <div class="row">
+                <div class="col">
+                    <label>Nama Pejabat Penandatangan</label>
+                    <input type="text" name="nama_pejabat" placeholder="Cth: KH. Fulan, Lc." required>
+                </div>
+                <div class="col">
+                    <label>Jabatan Pejabat</label>
+                    <input type="text" name="jabatan_pejabat" placeholder="Cth: Presiden ORSA" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Tembusan (Opsional)</label>
+                <div class="hint">*Pisahkan dengan koma. Cth: Pimpinan Pesantren, Arsip</div>
+                <input type="text" name="tembusan" placeholder="Kosongkan jika tidak perlu">
+            </div>
+
+            <button type="submit">🖨️ CETAK DOKUMEN RESMI</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "ORSA-VIP-2026": {
+    "kuota": 90,
+    "mengingat": "1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional.\n2. Statuta Pondok Pesantren As'adiyah Tahun 2026.\n3. GBHO Organisasi Santri As'adiyah.",
+    "file_kop": "kop_orsa.png"
+  },
+  "TRIAL-998X": {
+    "kuota": 2,
+    "mengingat": "1. Peraturan Internal Pondok Pesantren Gratisan.",
+    "file_kop": "kop_gratisan.png"
+  }
+}
